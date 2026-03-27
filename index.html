@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My First JavaScript</title>
+</head>
+
+<body>
+    <div>
+ <h2>Sample 1</h2>
+ <button onclick="alert('Hello oma')">Click mo</button> 
+</div>
+<div>
+ <h2>Sample 2</h2>
+ <button onclick="alert('Hello oma')">Click mo rin</button> 
+ <div class="output" id="output2"></div>
+</div>
+ <div>
+  <h2> Sample 3</h2>
+  <p id="demo3">This text will change</p>
+  <button onclick="sayHello()">Click here</button>
+  <p class="note">Using document.getElementById().innerHTML</p>
+ </div>
+ <div>
+ 
+  <h2>Sample 4</h2>
+  <p>You clicked: <span id="countDisplay">0</span> times </p>
+  <button onclick="incrementCounter()">Click to Count</button>
+
+ </div>
+ <div>
+  <h2>Sample 5</h2>
+  <input type="text" id="userInput" placeholder="Enter your name">
+  <button onclick="displayUserInput()">Submit</button>
+  <p id="outputMessage"></p>
+ </div>
+ <div>
+  <h2>Sample 6</h2>
+  <input type="number" id="ageInput" placeholder="Enter your age">
+  <button onclick="checkAge()">Check</button>
+  <p id="ageMessage"></p>
+ </div>
+
+ <script>
+
+ function sayHello(){
+    let chat = greet("Hello oma");
+    alert(chat);
+    document.getElementById(output2).innerHTML = chat;
+    console.log("Button was clicked")
+ }
+
+  let counter = 0;
+
+  function incrementCounter(){
+    counter++;
+    document.getElementById("countDisplay").innerHTML = counter;
+  }
+
+  function sayHello(){
+    document.getElementById("demo3").innerHTML = "Text has changed!";
+  }
+
+  function greet(name){
+    return "sup, " + name;
+  }
+
+  function displayUserInput(){
+    let userInput = document.getElementById("userInput").value;
+    if(userInput.trim() !== ""){
+      document.getElementById("outputMessage").innerHTML = greet(userInput);    
+    }
+    else{
+      document.getElementById("outputMessage").innerHTML = "Please enter a name!";
+    }
+  }
+
+  function checkAge(){
+    let age = document.getElementById("ageInput").value;
+    let message = "";
+
+    if(age < 13){
+      message = "atabs";
+    } else if(age >= 13 && age < 18){
+      message = "bawal pa";
+    } else if(age >= 18 && age < 30){
+      message = "eto pwede na";
+    } else if(age >= 30){
+      message = "wag na to";
+    }
+
+    document.getElementById("ageMessage").innerHTML = message;
+  }
+
+
+  alert("hi sa ssob ko");
+  console.log("Hello from the console");
+  document.write("<p>Hello from JavaScript</p>");
+ </script>
+</body>
+</html>
